@@ -4,10 +4,12 @@ import re
 from unittest.mock import patch
 
 import pytest
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 
 from infrahub.config import (
     SETTINGS,
+    CacheDriver,
+    CacheSettings,
     GitSettings,
     MainSettings,
     SecurityOIDCSettings,
@@ -97,3 +99,33 @@ def test_oidc_default_signature_verification_is_silent(caplog: pytest.LogCapture
 
     assert provider.id_token_verify_signature is True
     assert not [record for record in caplog.records if "OIDC id_token verification is disabled" in record.message]
+
+
+def test_cache_url_rejects_scalar_connection_fields() -> None:
+    with pytest.raises(ValidationError, match="cannot be combined with scalar connection settings"):
+        CacheSettings(url=SecretStr("redis://cache:6379/0"), address="other")
+
+
+def test_cache_url_coexists_with_redis_driver() -> None:
+    settings = CacheSettings(url=SecretStr("redis://cache:6379/0"), driver=CacheDriver.Redis)
+    assert settings.driver is CacheDriver.Redis
+    assert settings.url is not None
+
+
+def test_cache_url_rejects_invalid_url() -> None:
+    with pytest.raises(ValidationError, match="requires a service name"):
+        CacheSettings(url=SecretStr("redis+sentinel://sentinel-a:26379"))
+
+
+def test_cache_url_validation_error_redacts_secret() -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        CacheSettings(url=SecretStr("redis+sentinel://user:topsecret@sentinel-a:26379"))
+    assert "topsecret" not in str(exc_info.value)
+
+
+def test_cache_url_environment_variable() -> None:
+    url = "redis+sentinel://sentinel-a:26379,sentinel-b:26379/mymaster"
+    with patch.dict(os.environ, {"INFRAHUB_CACHE_URL": url}):
+        settings = CacheSettings()
+    assert settings.url is not None
+    assert settings.url.get_secret_value() == url
