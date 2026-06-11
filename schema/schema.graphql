@@ -3615,6 +3615,70 @@ input CoreGlobalPermissionUpsertInput {
   subscriber_of_groups: [RelatedNodeInput]
 }
 
+"""Organisation-wide defaults applied to every user unless overridden."""
+type CoreGlobalPreference implements CoreNode {
+  """None"""
+  date_format: TextAttribute
+  display_label: String
+  """Human friendly identifier"""
+  hfid: [String!]
+  """Unique identifier"""
+  id: String!
+  member_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
+  subscriber_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
+  """None"""
+  timezone: TextAttribute
+}
+
+"""Organisation-wide defaults applied to every user unless overridden."""
+type CoreGlobalPreferenceCreate {
+  object: CoreGlobalPreference
+  ok: Boolean
+}
+
+input CoreGlobalPreferenceCreateInput {
+  date_format: TextAttributeCreate
+  id: String
+  member_of_groups: [RelatedNodeInput]
+  subscriber_of_groups: [RelatedNodeInput]
+  timezone: TextAttributeCreate
+}
+
+"""Organisation-wide defaults applied to every user unless overridden."""
+type CoreGlobalPreferenceDelete {
+  ok: Boolean
+}
+
+"""Organisation-wide defaults applied to every user unless overridden."""
+type CoreGlobalPreferenceUpdate {
+  object: CoreGlobalPreference
+  ok: Boolean
+}
+
+input CoreGlobalPreferenceUpdateInput {
+  date_format: TextAttributeUpdate
+  hfid: [String]
+  id: String
+  member_of_groups: [RelatedNodeInput]
+  subscriber_of_groups: [RelatedNodeInput]
+  timezone: TextAttributeUpdate
+}
+
+"""Organisation-wide defaults applied to every user unless overridden."""
+type CoreGlobalPreferenceUpsert {
+  object: CoreGlobalPreference
+  ok: Boolean
+}
+
+input CoreGlobalPreferenceUpsertInput {
+  date_format: TextAttributeUpdate
+  hfid: [String]
+  id: String
+  member_of_groups: [RelatedNodeInput]
+  subscriber_of_groups: [RelatedNodeInput]
+  timezone: TextAttributeUpdate
+}
+
 """A pre-defined GraphQL Query"""
 type CoreGraphQLQuery implements CoreNode {
   """number of nested levels in the query"""
@@ -7193,6 +7257,74 @@ input CoreTriggerRuleUpdateInput {
   subscriber_of_groups: [RelatedNodeInput]
 }
 
+"""Per-user overrides of global preferences."""
+type CoreUserPreference implements CoreNode {
+  account: NestedEdgedCoreGenericAccount!
+  """None"""
+  date_format: TextAttribute
+  display_label: String
+  """Human friendly identifier"""
+  hfid: [String!]
+  """Unique identifier"""
+  id: String!
+  member_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
+  subscriber_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
+  """None"""
+  timezone: TextAttribute
+}
+
+"""Per-user overrides of global preferences."""
+type CoreUserPreferenceCreate {
+  object: CoreUserPreference
+  ok: Boolean
+}
+
+input CoreUserPreferenceCreateInput {
+  account: RelatedNodeInput
+  date_format: TextAttributeCreate
+  id: String
+  member_of_groups: [RelatedNodeInput]
+  subscriber_of_groups: [RelatedNodeInput]
+  timezone: TextAttributeCreate
+}
+
+"""Per-user overrides of global preferences."""
+type CoreUserPreferenceDelete {
+  ok: Boolean
+}
+
+"""Per-user overrides of global preferences."""
+type CoreUserPreferenceUpdate {
+  object: CoreUserPreference
+  ok: Boolean
+}
+
+input CoreUserPreferenceUpdateInput {
+  account: RelatedNodeInput
+  date_format: TextAttributeUpdate
+  hfid: [String]
+  id: String
+  member_of_groups: [RelatedNodeInput]
+  subscriber_of_groups: [RelatedNodeInput]
+  timezone: TextAttributeUpdate
+}
+
+"""Per-user overrides of global preferences."""
+type CoreUserPreferenceUpsert {
+  object: CoreUserPreference
+  ok: Boolean
+}
+
+input CoreUserPreferenceUpsertInput {
+  account: RelatedNodeInput
+  date_format: TextAttributeUpdate
+  hfid: [String]
+  id: String
+  member_of_groups: [RelatedNodeInput]
+  subscriber_of_groups: [RelatedNodeInput]
+  timezone: TextAttributeUpdate
+}
+
 """A Validator related to a user defined checks in a repository"""
 type CoreUserValidator implements CoreNode & CoreValidator {
   check_definition: NestedEdgedCoreCheckDefinition!
@@ -7852,6 +7984,12 @@ type EdgedCoreGlobalPermission {
   node_metadata: InfrahubNodeMetadata
 }
 
+"""Organisation-wide defaults applied to every user unless overridden."""
+type EdgedCoreGlobalPreference {
+  node: CoreGlobalPreference
+  node_metadata: InfrahubNodeMetadata
+}
+
 """A pre-defined GraphQL Query"""
 type EdgedCoreGraphQLQuery {
   node: CoreGraphQLQuery
@@ -8120,6 +8258,12 @@ type EdgedCoreTriggerRule {
   node_metadata: InfrahubNodeMetadata
 }
 
+"""Per-user overrides of global preferences."""
+type EdgedCoreUserPreference {
+  node: CoreUserPreference
+  node_metadata: InfrahubNodeMetadata
+}
+
 """A Validator related to a user defined checks in a repository"""
 type EdgedCoreUserValidator {
   node: CoreUserValidator
@@ -8218,6 +8362,17 @@ type EdgedProfileBuiltinTag {
 type EdgedProfileIpamNamespace {
   node: ProfileIpamNamespace
   node_metadata: InfrahubNodeMetadata
+}
+
+"""
+Computed view merging the CoreGlobalPreference singleton with the caller's CoreUserPreference.
+
+Scalar fields on purpose: this is not a node, null means "no opinion stored" and the
+client applies its own built-in default.
+"""
+type EffectivePreferencesType {
+  date_format: String
+  timezone: String
 }
 
 interface EventNodeInterface {
@@ -9360,6 +9515,14 @@ type Mutation {
   CoreGlobalPermissionUpdate(context: ContextInput, data: CoreGlobalPermissionUpdateInput!): CoreGlobalPermissionUpdate
   """A permission that grants global rights to perform actions in Infrahub"""
   CoreGlobalPermissionUpsert(context: ContextInput, data: CoreGlobalPermissionUpsertInput!): CoreGlobalPermissionUpsert
+  """Organisation-wide defaults applied to every user unless overridden."""
+  CoreGlobalPreferenceCreate(context: ContextInput, data: CoreGlobalPreferenceCreateInput!): CoreGlobalPreferenceCreate
+  """Organisation-wide defaults applied to every user unless overridden."""
+  CoreGlobalPreferenceDelete(context: ContextInput, data: DeleteInput!): CoreGlobalPreferenceDelete
+  """Organisation-wide defaults applied to every user unless overridden."""
+  CoreGlobalPreferenceUpdate(context: ContextInput, data: CoreGlobalPreferenceUpdateInput!): CoreGlobalPreferenceUpdate
+  """Organisation-wide defaults applied to every user unless overridden."""
+  CoreGlobalPreferenceUpsert(context: ContextInput, data: CoreGlobalPreferenceUpsertInput!): CoreGlobalPreferenceUpsert
   """A pre-defined GraphQL Query"""
   CoreGraphQLQueryCreate(context: ContextInput, data: CoreGraphQLQueryCreateInput!): CoreGraphQLQueryCreate
   """A pre-defined GraphQL Query"""
@@ -9656,6 +9819,14 @@ type Mutation {
   A rule that allows you to define a trigger and map it to an action that runs once the trigger condition is met.
   """
   CoreTriggerRuleUpdate(context: ContextInput, data: CoreTriggerRuleUpdateInput!): CoreTriggerRuleUpdate
+  """Per-user overrides of global preferences."""
+  CoreUserPreferenceCreate(context: ContextInput, data: CoreUserPreferenceCreateInput!): CoreUserPreferenceCreate
+  """Per-user overrides of global preferences."""
+  CoreUserPreferenceDelete(context: ContextInput, data: DeleteInput!): CoreUserPreferenceDelete
+  """Per-user overrides of global preferences."""
+  CoreUserPreferenceUpdate(context: ContextInput, data: CoreUserPreferenceUpdateInput!): CoreUserPreferenceUpdate
+  """Per-user overrides of global preferences."""
+  CoreUserPreferenceUpsert(context: ContextInput, data: CoreUserPreferenceUpsertInput!): CoreUserPreferenceUpsert
   """A Validator related to a user defined checks in a repository"""
   CoreUserValidatorCreate(context: ContextInput, data: CoreUserValidatorCreateInput!): CoreUserValidatorCreate
   """A Validator related to a user defined checks in a repository"""
@@ -10051,6 +10222,14 @@ type NestedEdgedCoreGlobalPermission {
   relationship_metadata: InfrahubRelationshipMetadata
 }
 
+"""Organisation-wide defaults applied to every user unless overridden."""
+type NestedEdgedCoreGlobalPreference {
+  node: CoreGlobalPreference
+  node_metadata: InfrahubNodeMetadata
+  properties: RelationshipProperty
+  relationship_metadata: InfrahubRelationshipMetadata
+}
+
 """A pre-defined GraphQL Query"""
 type NestedEdgedCoreGraphQLQuery {
   node: CoreGraphQLQuery
@@ -10399,6 +10578,14 @@ A rule that allows you to define a trigger and map it to an action that runs onc
 type NestedEdgedCoreTriggerRule {
   node: CoreTriggerRule
   node_metadata: InfrahubNodeMetadata!
+  properties: RelationshipProperty
+  relationship_metadata: InfrahubRelationshipMetadata
+}
+
+"""Per-user overrides of global preferences."""
+type NestedEdgedCoreUserPreference {
+  node: CoreUserPreference
+  node_metadata: InfrahubNodeMetadata
   properties: RelationshipProperty
   relationship_metadata: InfrahubRelationshipMetadata
 }
@@ -10801,6 +10988,13 @@ type NestedPaginatedCoreGlobalPermission {
   permissions: PaginatedObjectPermission!
 }
 
+"""Organisation-wide defaults applied to every user unless overridden."""
+type NestedPaginatedCoreGlobalPreference {
+  count: Int!
+  edges: [NestedEdgedCoreGlobalPreference!]!
+  permissions: PaginatedObjectPermission!
+}
+
 """A pre-defined GraphQL Query"""
 type NestedPaginatedCoreGraphQLQuery {
   count: Int!
@@ -11095,6 +11289,13 @@ A rule that allows you to define a trigger and map it to an action that runs onc
 type NestedPaginatedCoreTriggerRule {
   count: Int!
   edges: [NestedEdgedCoreTriggerRule!]
+}
+
+"""Per-user overrides of global preferences."""
+type NestedPaginatedCoreUserPreference {
+  count: Int!
+  edges: [NestedEdgedCoreUserPreference!]!
+  permissions: PaginatedObjectPermission!
 }
 
 """A Validator related to a user defined checks in a repository"""
@@ -11609,6 +11810,13 @@ type PaginatedCoreGlobalPermission {
   permissions: PaginatedObjectPermission!
 }
 
+"""Organisation-wide defaults applied to every user unless overridden."""
+type PaginatedCoreGlobalPreference {
+  count: Int!
+  edges: [EdgedCoreGlobalPreference!]!
+  permissions: PaginatedObjectPermission!
+}
+
 """A pre-defined GraphQL Query"""
 type PaginatedCoreGraphQLQuery {
   count: Int!
@@ -11916,6 +12124,13 @@ A rule that allows you to define a trigger and map it to an action that runs onc
 type PaginatedCoreTriggerRule {
   count: Int!
   edges: [EdgedCoreTriggerRule!]!
+  permissions: PaginatedObjectPermission!
+}
+
+"""Per-user overrides of global preferences."""
+type PaginatedCoreUserPreference {
+  count: Int!
+  edges: [EdgedCoreUserPreference!]!
   permissions: PaginatedObjectPermission!
 }
 
@@ -18231,6 +18446,79 @@ type Query {
     subscriber_of_groups__name__value: String
     subscriber_of_groups__name__values: [String]
   ): PaginatedCoreGlobalPermission!
+  CoreGlobalPreference(
+    any__is_protected: Boolean
+    any__owner__id: ID
+    any__source__id: ID
+    any__value: String
+    any__values: [String]
+    date_format__is_protected: Boolean
+    date_format__isnull: Boolean
+    date_format__owner__id: ID
+    date_format__source__id: ID
+    date_format__value: String
+    date_format__values: [String]
+    display_label__isnull: Boolean
+    display_label__value: String
+    display_label__values: [String]
+    ids: [ID]
+    limit: Int
+    member_of_groups__description__value: String
+    member_of_groups__description__values: [String]
+    member_of_groups__display_label__isnull: Boolean
+    member_of_groups__display_label__value: String
+    member_of_groups__display_label__values: [String]
+    member_of_groups__group_type__value: String
+    member_of_groups__group_type__values: [String]
+    member_of_groups__ids: [ID]
+    member_of_groups__isnull: Boolean
+    member_of_groups__label__value: String
+    member_of_groups__label__values: [String]
+    member_of_groups__name__value: String
+    member_of_groups__name__values: [String]
+    """Filter by exact creation timestamp"""
+    node_metadata__created_at: DateTime
+    """Filter for objects created after this timestamp"""
+    node_metadata__created_at__after: DateTime
+    """Filter for objects created before this timestamp"""
+    node_metadata__created_at__before: DateTime
+    """Filter by exact creator account UUID"""
+    node_metadata__created_by__id: ID
+    """Filter by list of creator account UUIDs"""
+    node_metadata__created_by__ids: [ID]
+    """Filter by exact update timestamp"""
+    node_metadata__updated_at: DateTime
+    """Filter for objects updated after this timestamp"""
+    node_metadata__updated_at__after: DateTime
+    """Filter for objects updated before this timestamp"""
+    node_metadata__updated_at__before: DateTime
+    """Filter by exact updater account UUID"""
+    node_metadata__updated_by__id: ID
+    """Filter by list of updater account UUIDs"""
+    node_metadata__updated_by__ids: [ID]
+    offset: Int
+    order: OrderInput
+    partial_match: Boolean
+    subscriber_of_groups__description__value: String
+    subscriber_of_groups__description__values: [String]
+    subscriber_of_groups__display_label__isnull: Boolean
+    subscriber_of_groups__display_label__value: String
+    subscriber_of_groups__display_label__values: [String]
+    subscriber_of_groups__group_type__value: String
+    subscriber_of_groups__group_type__values: [String]
+    subscriber_of_groups__ids: [ID]
+    subscriber_of_groups__isnull: Boolean
+    subscriber_of_groups__label__value: String
+    subscriber_of_groups__label__values: [String]
+    subscriber_of_groups__name__value: String
+    subscriber_of_groups__name__values: [String]
+    timezone__is_protected: Boolean
+    timezone__isnull: Boolean
+    timezone__owner__id: ID
+    timezone__source__id: ID
+    timezone__value: String
+    timezone__values: [String]
+  ): PaginatedCoreGlobalPreference!
   CoreGraphQLQuery(
     any__is_protected: Boolean
     any__owner__id: ID
@@ -24170,6 +24458,114 @@ type Query {
     subscriber_of_groups__name__value: String
     subscriber_of_groups__name__values: [String]
   ): PaginatedCoreTriggerRule!
+  CoreUserPreference(
+    account__account_type__is_protected: Boolean
+    account__account_type__owner__id: ID
+    account__account_type__source__id: ID
+    account__account_type__value: String
+    account__account_type__values: [String]
+    account__description__is_protected: Boolean
+    account__description__owner__id: ID
+    account__description__source__id: ID
+    account__description__value: String
+    account__description__values: [String]
+    account__display_label__isnull: Boolean
+    account__display_label__value: String
+    account__display_label__values: [String]
+    account__ids: [ID]
+    account__isnull: Boolean
+    account__label__is_protected: Boolean
+    account__label__owner__id: ID
+    account__label__source__id: ID
+    account__label__value: String
+    account__label__values: [String]
+    account__name__is_protected: Boolean
+    account__name__owner__id: ID
+    account__name__source__id: ID
+    account__name__value: String
+    account__name__values: [String]
+    account__password__is_protected: Boolean
+    account__password__owner__id: ID
+    account__password__source__id: ID
+    account__password__value: String
+    account__password__values: [String]
+    account__status__is_protected: Boolean
+    account__status__owner__id: ID
+    account__status__source__id: ID
+    account__status__value: String
+    account__status__values: [String]
+    any__is_protected: Boolean
+    any__owner__id: ID
+    any__source__id: ID
+    any__value: String
+    any__values: [String]
+    date_format__is_protected: Boolean
+    date_format__isnull: Boolean
+    date_format__owner__id: ID
+    date_format__source__id: ID
+    date_format__value: String
+    date_format__values: [String]
+    display_label__isnull: Boolean
+    display_label__value: String
+    display_label__values: [String]
+    ids: [ID]
+    limit: Int
+    member_of_groups__description__value: String
+    member_of_groups__description__values: [String]
+    member_of_groups__display_label__isnull: Boolean
+    member_of_groups__display_label__value: String
+    member_of_groups__display_label__values: [String]
+    member_of_groups__group_type__value: String
+    member_of_groups__group_type__values: [String]
+    member_of_groups__ids: [ID]
+    member_of_groups__isnull: Boolean
+    member_of_groups__label__value: String
+    member_of_groups__label__values: [String]
+    member_of_groups__name__value: String
+    member_of_groups__name__values: [String]
+    """Filter by exact creation timestamp"""
+    node_metadata__created_at: DateTime
+    """Filter for objects created after this timestamp"""
+    node_metadata__created_at__after: DateTime
+    """Filter for objects created before this timestamp"""
+    node_metadata__created_at__before: DateTime
+    """Filter by exact creator account UUID"""
+    node_metadata__created_by__id: ID
+    """Filter by list of creator account UUIDs"""
+    node_metadata__created_by__ids: [ID]
+    """Filter by exact update timestamp"""
+    node_metadata__updated_at: DateTime
+    """Filter for objects updated after this timestamp"""
+    node_metadata__updated_at__after: DateTime
+    """Filter for objects updated before this timestamp"""
+    node_metadata__updated_at__before: DateTime
+    """Filter by exact updater account UUID"""
+    node_metadata__updated_by__id: ID
+    """Filter by list of updater account UUIDs"""
+    node_metadata__updated_by__ids: [ID]
+    offset: Int
+    order: OrderInput
+    partial_match: Boolean
+    subscriber_of_groups__description__value: String
+    subscriber_of_groups__description__values: [String]
+    subscriber_of_groups__display_label__isnull: Boolean
+    subscriber_of_groups__display_label__value: String
+    subscriber_of_groups__display_label__values: [String]
+    subscriber_of_groups__group_type__value: String
+    subscriber_of_groups__group_type__values: [String]
+    subscriber_of_groups__ids: [ID]
+    subscriber_of_groups__isnull: Boolean
+    subscriber_of_groups__label__value: String
+    subscriber_of_groups__label__values: [String]
+    subscriber_of_groups__name__value: String
+    subscriber_of_groups__name__values: [String]
+    timezone__is_protected: Boolean
+    timezone__isnull: Boolean
+    timezone__owner__id: ID
+    timezone__source__id: ID
+    timezone__value: String
+    timezone__values: [String]
+  ): PaginatedCoreUserPreference!
   CoreUserValidator(
     any__is_protected: Boolean
     any__owner__id: ID
@@ -24822,6 +25218,7 @@ type Query {
     """Filter branches by status (e.g., OPEN, NEED_REBASE)."""
     status__value: BranchStatus
   ): InfrahubBranchType!
+  InfrahubEffectivePreferences: EffectivePreferencesType!
   InfrahubEvent(
     """Filter the query to specific accounts"""
     account__ids: [String!]
