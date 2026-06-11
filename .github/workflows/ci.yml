@@ -1166,7 +1166,9 @@ jobs:
         run: pnpm exec playwright test artifact
 
       - name: Add response delay if required
-        if: needs.files-changed.outputs.e2e_tests == 'true'
+        # TEMP: disabled to measure real wall time; revert to
+        # if: needs.files-changed.outputs.e2e_tests == 'true'
+        if: false
         run: echo "INFRAHUB_MISC_RESPONSE_DELAY=1" >> $GITHUB_ENV && uv run invoke dev.start
         env:
           INFRAHUB_MISC_RESPONSE_DELAY: 1
