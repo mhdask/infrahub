@@ -1315,7 +1315,9 @@ jobs:
       - name: Run Playwright tests
         if: matrix.shard != 'tutorial'
         env:
-          INFRAHUB_TESTING_RESPONSE_DELAY: ${{ needs.files-changed.outputs.e2e_pytest_tests == 'true' && '1' || '0' }}
+          # TEMP: hardcoded to 0 to measure the real wall time of the sharded suite.
+          # Revert to: ${{ needs.files-changed.outputs.e2e_pytest_tests == 'true' && '1' || '0' }}
+          INFRAHUB_TESTING_RESPONSE_DELAY: '0'
         run: exec tini -s -g -- uv run pytest -c tests/e2e/pytest.ini tests/e2e --ignore=tests/e2e/tutorial -m shard_${{ matrix.shard }}
       - name: Run tutorial Playwright tests
         if: matrix.shard == 'tutorial'
