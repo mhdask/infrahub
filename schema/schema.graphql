@@ -3617,7 +3617,9 @@ input CoreGlobalPermissionUpsertInput {
 
 """Organisation-wide defaults applied to every user unless overridden."""
 type CoreGlobalPreference implements CoreNode {
-  """None"""
+  """
+  date-fns pattern string (e.g. "dd/MM/yyyy", "yyyy-MM-dd HH:mm"). Literal "relative" renders relative time.
+  """
   date_format: TextAttribute
   display_label: String
   """Human friendly identifier"""
@@ -3626,7 +3628,9 @@ type CoreGlobalPreference implements CoreNode {
   id: String!
   member_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
   subscriber_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
-  """None"""
+  """
+  IANA timezone name (e.g. Europe/Paris, UTC). Unset means the browser-resolved timezone.
+  """
   timezone: TextAttribute
 }
 
@@ -3637,10 +3641,16 @@ type CoreGlobalPreferenceCreate {
 }
 
 input CoreGlobalPreferenceCreateInput {
+  """
+  date-fns pattern string (e.g. "dd/MM/yyyy", "yyyy-MM-dd HH:mm"). Literal "relative" renders relative time.
+  """
   date_format: TextAttributeCreate
   id: String
   member_of_groups: [RelatedNodeInput]
   subscriber_of_groups: [RelatedNodeInput]
+  """
+  IANA timezone name (e.g. Europe/Paris, UTC). Unset means the browser-resolved timezone.
+  """
   timezone: TextAttributeCreate
 }
 
@@ -3656,11 +3666,17 @@ type CoreGlobalPreferenceUpdate {
 }
 
 input CoreGlobalPreferenceUpdateInput {
+  """
+  date-fns pattern string (e.g. "dd/MM/yyyy", "yyyy-MM-dd HH:mm"). Literal "relative" renders relative time.
+  """
   date_format: TextAttributeUpdate
   hfid: [String]
   id: String
   member_of_groups: [RelatedNodeInput]
   subscriber_of_groups: [RelatedNodeInput]
+  """
+  IANA timezone name (e.g. Europe/Paris, UTC). Unset means the browser-resolved timezone.
+  """
   timezone: TextAttributeUpdate
 }
 
@@ -3671,11 +3687,17 @@ type CoreGlobalPreferenceUpsert {
 }
 
 input CoreGlobalPreferenceUpsertInput {
+  """
+  date-fns pattern string (e.g. "dd/MM/yyyy", "yyyy-MM-dd HH:mm"). Literal "relative" renders relative time.
+  """
   date_format: TextAttributeUpdate
   hfid: [String]
   id: String
   member_of_groups: [RelatedNodeInput]
   subscriber_of_groups: [RelatedNodeInput]
+  """
+  IANA timezone name (e.g. Europe/Paris, UTC). Unset means the browser-resolved timezone.
+  """
   timezone: TextAttributeUpdate
 }
 
@@ -7260,7 +7282,9 @@ input CoreTriggerRuleUpdateInput {
 """Per-user overrides of global preferences."""
 type CoreUserPreference implements CoreNode {
   account: NestedEdgedCoreGenericAccount!
-  """None"""
+  """
+  User override of the global date_format. Same semantics as CoreGlobalPreference.date_format.
+  """
   date_format: TextAttribute
   display_label: String
   """Human friendly identifier"""
@@ -7269,7 +7293,9 @@ type CoreUserPreference implements CoreNode {
   id: String!
   member_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
   subscriber_of_groups(description__is_protected: Boolean, description__owner__id: ID, description__source__id: ID, description__value: String, description__values: [String], display_label__isnull: Boolean, display_label__value: String, display_label__values: [String], group_type__is_protected: Boolean, group_type__owner__id: ID, group_type__source__id: ID, group_type__value: String, group_type__values: [String], ids: [ID], isnull: Boolean, label__is_protected: Boolean, label__owner__id: ID, label__source__id: ID, label__value: String, label__values: [String], limit: Int, name__is_protected: Boolean, name__owner__id: ID, name__source__id: ID, name__value: String, name__values: [String], offset: Int, order: OrderInput): NestedPaginatedCoreGroup!
-  """None"""
+  """
+  User override of the global timezone. Same semantics as CoreGlobalPreference.timezone.
+  """
   timezone: TextAttribute
 }
 
@@ -7281,10 +7307,16 @@ type CoreUserPreferenceCreate {
 
 input CoreUserPreferenceCreateInput {
   account: RelatedNodeInput
+  """
+  User override of the global date_format. Same semantics as CoreGlobalPreference.date_format.
+  """
   date_format: TextAttributeCreate
   id: String
   member_of_groups: [RelatedNodeInput]
   subscriber_of_groups: [RelatedNodeInput]
+  """
+  User override of the global timezone. Same semantics as CoreGlobalPreference.timezone.
+  """
   timezone: TextAttributeCreate
 }
 
@@ -7301,11 +7333,17 @@ type CoreUserPreferenceUpdate {
 
 input CoreUserPreferenceUpdateInput {
   account: RelatedNodeInput
+  """
+  User override of the global date_format. Same semantics as CoreGlobalPreference.date_format.
+  """
   date_format: TextAttributeUpdate
   hfid: [String]
   id: String
   member_of_groups: [RelatedNodeInput]
   subscriber_of_groups: [RelatedNodeInput]
+  """
+  User override of the global timezone. Same semantics as CoreGlobalPreference.timezone.
+  """
   timezone: TextAttributeUpdate
 }
 
@@ -7317,11 +7355,17 @@ type CoreUserPreferenceUpsert {
 
 input CoreUserPreferenceUpsertInput {
   account: RelatedNodeInput
+  """
+  User override of the global date_format. Same semantics as CoreGlobalPreference.date_format.
+  """
   date_format: TextAttributeUpdate
   hfid: [String]
   id: String
   member_of_groups: [RelatedNodeInput]
   subscriber_of_groups: [RelatedNodeInput]
+  """
+  User override of the global timezone. Same semantics as CoreGlobalPreference.timezone.
+  """
   timezone: TextAttributeUpdate
 }
 
